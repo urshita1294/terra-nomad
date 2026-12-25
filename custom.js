@@ -2,10 +2,7 @@ try {
     var io = new IntersectionObserver(
         function (e) {
             e.forEach(function (x) {
-                if (x.isIntersecting) {
-                    x.target.classList.add("on");
-                    io.unobserve(x.target);
-                }
+                if (x.isIntersecting) { var t = x.target; t.classList.add('on'); setTimeout(function () { t.style.transitionDelay = '0ms' }, 1400); io.unobserve(t) }
             });
         },
         { threshold: 0.12 }
